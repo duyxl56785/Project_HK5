@@ -9,10 +9,30 @@ Trên Windows, clone ở đường dẫn ngắn hoặc bật `git config --globa
 Từ thư mục gốc của repo:
 
 ```bash
+node scripts/demo/up.mjs
+```
+
+Lệnh mặc định khởi động stack, tạo `.env.demo` với secret ngẫu nhiên nếu chưa có, ghi từng secret vào `docker/secrets/`, build jar và image frontend, chờ gateway sẵn sàng rồi seed dữ liệu qua API công khai. Các cổng Inventory, Finance và Voucher đều giữ OFF. Stack vẫn cho xem Catalog và dữ liệu seed, nhưng Checkout bị từ chối cho tới khi cả Inventory và Finance được bật theo phê duyệt tương ứng. Chạy lại an toàn; thêm `--skip-build` nếu backend không đổi.
+
+### Bật cổng Checkout cho demo local
+
+Chỉ thêm cờ sau khi đã có phê duyệt tương ứng trong quyết định nghiệp vụ và từ các owner được nêu ở bảng dưới. Khi chưa đủ phê duyệt, tiếp tục dùng lệnh mặc định không có cờ; không coi việc truyền cờ là bằng chứng phê duyệt.
+
+Khi cả Inventory và Finance đã được duyệt, chạy lại với cả hai cờ:
+
+```bash
 node scripts/demo/up.mjs --approved-inventory-pair --approved-finance-policy
 ```
 
-Lệnh này tạo `.env.demo` với secret ngẫu nhiên nếu chưa có, ghi từng secret vào `docker/secrets/`, build jar và image frontend, chạy `docker/compose.demo.yml`, chờ gateway sẵn sàng rồi seed dữ liệu qua API công khai. Chạy lại an toàn; thêm `--skip-build` nếu backend không đổi.
+Hai cờ được áp dụng riêng theo từng lần chạy. Nếu chỉ truyền một cờ, cổng còn lại vẫn OFF và Checkout tiếp tục bị chặn. Nếu trước đó `.env.demo` đã bật cổng, lần chạy không truyền cờ sẽ đặt cổng đó về OFF.
+
+Chỉ khi đã đủ điều kiện bật Voucher C2 theo quyết định C2, thêm cờ Voucher vào cùng lệnh:
+
+```bash
+node scripts/demo/up.mjs --approved-inventory-pair --approved-finance-policy --approved-voucher-c2
+```
+
+Các cờ trên chỉ bật cấu hình cho demo local với dữ liệu giả; không bật hoặc phê duyệt Finance production hay môi trường khác.
 
 Truy cập `http://localhost:5173`. Nginx phục vụ bản build của frontend và chuyển `/api` tới gateway. Chỉ Nginx và gateway (`127.0.0.1:18080`) được mở ra máy; các service khác, PostgreSQL, Kafka, Redis, Eureka và Config Server chỉ nằm trong mạng Docker.
 
@@ -30,7 +50,7 @@ cd frontend && npm ci && npm run dev
 
 ## Chọn đúng script theo mục đích
 
-- **Demo đầy đủ Soopi:** dùng `node scripts/demo/up.mjs` theo phần Khởi động ở trên. Script dùng `scripts/demo/seed.mjs` với ba seller, ba Store và Catalog demo.
+- **Khởi động stack demo Soopi:** dùng `node scripts/demo/up.mjs` theo phần Khởi động ở trên. Script dùng `scripts/demo/seed.mjs` với ba seller, ba Store và Catalog demo; Checkout vẫn bị chặn khi chưa bật đủ hai cổng Inventory và Finance theo phê duyệt.
 - **Kiểm thử UAT cô lập:** `scripts/qa/uat/Start-IsolatedUat.ps1` có seed fixture riêng (6 sản phẩm, không có ảnh), dùng cho kiểm thử giới hạn; **không thay** `up.mjs` để dựng bản demo đầy đủ hoặc chụp ảnh Catalog.
 - Mọi script UAT phải dùng Compose project/volume/secret riêng và đúng phê duyệt; không sửa dữ liệu hoặc dọn volume của stack dùng chung.
 
@@ -54,7 +74,7 @@ cd frontend && npm ci && npm run dev
 | `--approved-inventory-pair` | `INVENTORY_ORDER_PAIR_ENABLED` | MD09 ở [M01_FINANCE_DECISION.md](project-report/M01_FINANCE_DECISION.md), chỉ cho demo local. TV2 đã nhận phần việc TV1. Chờ TV3 duyệt ủy quyền pair và delegated provenance |
 | `--approved-voucher-c2` | `HK5_VOUCHER_C2_ENABLED` | Mặc định tắt. Xem [hướng dẫn demo Voucher C2](RUN_TV3_C2_DEMO.md). |
 
-Để demo thanh toán bằng voucher, thêm `--approved-voucher-c2` vào lệnh khởi động ở trên và bật cả `--approved-finance-policy`. Khi C2 bật nhưng Finance Policy tắt, Checkout có voucher trả HTTP 503 `VOUCHER_FINANCE_POLICY_UNAVAILABLE`.
+Để demo thanh toán bằng voucher, chỉ sau khi đủ điều kiện bật cả ba cổng theo quyết định tương ứng, chạy lại bằng lệnh có `--approved-inventory-pair --approved-finance-policy --approved-voucher-c2` ở phần trên. Khi C2 bật nhưng Finance Policy tắt, Checkout có voucher trả HTTP 503 `VOUCHER_FINANCE_POLICY_UNAVAILABLE`.
 
 Cờ chỉ là thao tác bật cho demo local với dữ liệu giả, không phải bằng chứng owner đã duyệt. Kết quả CI chạy với các cờ chỉ chứng minh đường opt-in của demo local, không chứng minh môi trường khác. Đường mặc định tắt được kiểm ở `scripts/demo/gen-env.test.mjs`. Môi trường khác cần quyết định riêng.
 
