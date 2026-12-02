@@ -113,6 +113,18 @@ cd frontend && npm test
 cd frontend && npm run e2e          # cần stack đang chạy
 ```
 
+## Nhóm và phân công
+
+| Thành viên | GitHub | Phụ trách |
+| --- | --- | --- |
+| TV1 Lê Xuân Bảo | `lexuanbao258-collab` | Thiết kế Auth, Gateway và ranh giới bảo mật ban đầu; kiểm tra bảo mật Auth/Gateway và chạy thử từ clone sạch ngày 22/11 |
+| TV2 Nguyễn Văn Duy | `duyxl56785` | Người bán, cửa hàng, sản phẩm, danh mục, duyệt sản phẩm; hạ tầng Docker, Gateway, Eureka, Config; khung giao diện; nhận phần Auth/User từ 01/11; tích hợp |
+| TV3 Trần Văn Chính | `tranvanchinhbg2006-alt` | Giỏ hàng, đặt hàng, trả hàng phía khách; mã giảm giá và khuyến mãi |
+| TV4 Phạm Thế Cường | `phamthecuong2022006-alt` | Kho, xử lý đơn, COD, thông báo |
+| TV5 Nguyễn Minh Duy | `nguyenminhduy090-alt` | Đánh giá sản phẩm, tài chính và đối soát; QA, nghiệm thu, báo cáo |
+
+Ai sở hữu và ai review từng phần: [docs/OWNERSHIP.md](docs/OWNERSHIP.md).
+
 ## Quy trình làm việc trên GitHub
 
 1. Mỗi việc là một Issue, có người được giao và tiêu chí hoàn thành.
