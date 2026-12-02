@@ -70,13 +70,19 @@ Cần **Docker Desktop**, **JDK 21** và **Node.js 22** trở lên. Trên Window
 ```bash
 git clone https://github.com/duyxl56785/Project_HK5.git
 cd Project_HK5
+node scripts/demo/up.mjs
+```
+
+Script tự tạo `.env.demo` với mật khẩu ngẫu nhiên, build, chạy Docker Compose và nạp dữ liệu mẫu. Khi script báo sẵn sàng, mở <http://localhost:5173>. Chạy không kèm cờ thì stack vẫn chạy, nạp dữ liệu mẫu và xem hàng được, nhưng Checkout bị từ chối. Đây là mặc định an toàn có chủ đích.
+
+Chỉ thêm các cờ `--approved-...` khi đã có phê duyệt tương ứng (xem bảng tình trạng phê duyệt ở [docs/RUN_LOCAL.md](docs/RUN_LOCAL.md)), và chỉ cho demo local cô lập với dữ liệu giả:
+
+```bash
+# Finance chờ TV4, TV5 ký; Inventory chờ TV3 duyệt. Cờ chỉ bật cổng trên máy, không thay cho phê duyệt.
 node scripts/demo/up.mjs --approved-inventory-pair --approved-finance-policy
 ```
 
-Script tự tạo `.env.demo` với mật khẩu ngẫu nhiên, build, chạy Docker Compose và nạp dữ liệu mẫu. Khi script báo sẵn sàng, mở <http://localhost:5173>.
-
-- Muốn bật thanh toán bằng mã giảm giá, thêm cờ `--approved-voucher-c2`.
-- Không truyền hai cờ `--approved-...` thì hệ thống vẫn chạy nhưng chặn đặt hàng. Đây là mặc định an toàn có chủ đích.
+- Thanh toán bằng mã giảm giá cần thêm `--approved-voucher-c2` cùng hai cờ trên.
 - Dừng: `docker compose --env-file .env.demo -f docker/compose.demo.yml stop`. Thêm `down -v` sẽ **xóa toàn bộ dữ liệu**.
 
 Hướng dẫn đầy đủ, các lỗi hay gặp và cách sửa: [docs/RUN_LOCAL.md](docs/RUN_LOCAL.md).
