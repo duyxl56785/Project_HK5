@@ -105,12 +105,22 @@ Không commit `.env.demo`, thư mục `docker/secrets/`, token hay mật khẩu.
 
 Ca đạt một phần là Flash Sale chưa chạy được trong đúng khung giờ. Hai ca bị chặn là hai tình huống lỗi mạng giữa các service (UAT-16, UAT-17), chưa có công cụ chạy. Kế hoạch và quy ước ghi kết quả ở [docs/QA.md](docs/QA.md).
 
-Chạy lại trên máy:
+Chạy lại trên máy, mỗi lệnh chạy từ thư mục gốc của repo. Docker phải đang chạy vì một số test dùng Testcontainers. `integrationTest` chạy các test với PostgreSQL thật. `npm run e2e` cần stack demo đang chạy.
+
+Bash (Linux, macOS, Git Bash):
 
 ```bash
-cd backend && ./gradlew test        # cần Docker cho các test *PostgresIT
-cd frontend && npm test
-cd frontend && npm run e2e          # cần stack đang chạy
+(cd backend && ./gradlew test integrationTest)
+(cd frontend && npm test)
+(cd frontend && npm run e2e)
+```
+
+PowerShell (Windows):
+
+```powershell
+Push-Location backend; .\gradlew.bat test integrationTest; Pop-Location
+Push-Location frontend; npm test; Pop-Location
+Push-Location frontend; npm run e2e; Pop-Location
 ```
 
 ## Nhóm và phân công
