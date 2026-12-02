@@ -9,7 +9,7 @@ Bản đóng băng dùng để nghiệm thu ngày 21–22/11/2026 là commit [`e
 ## Tầm nhìn sản phẩm
 
 - **Vấn đề:** cửa hàng nhỏ muốn bán online nhưng không tự làm website; khách muốn mua của nhiều cửa hàng trong một lần đặt và trả tiền khi nhận hàng.
-- **Giải pháp:** một sàn chung. Mỗi người bán có cửa hàng riêng. Một đơn của khách được tách thành các đơn con theo từng cửa hàng. Sàn thu tiền COD, giữ phí 5% và trả phần còn lại cho người bán.
+- **Giải pháp:** một sàn chung. Mỗi người bán có cửa hàng riêng. Một đơn của khách được tách thành các đơn con theo từng cửa hàng. Sàn thu tiền COD, giữ phí sàn 5% với cửa hàng thường (House Store của sàn là 0%) và trả phần còn lại cho người bán.
 - **Người dùng:** khách vãng lai, khách hàng, người bán, quản trị viên. Tổng cộng 29 chức năng, đối chiếu chi tiết ở [bảng truy vết yêu cầu](docs/project-report/REQUIREMENTS_TRACEABILITY.md).
 
 ## Chức năng chính
