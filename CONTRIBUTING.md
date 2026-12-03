@@ -21,7 +21,7 @@
 
 | Người | Tài khoản GitHub | Khu vực chính | Trách nhiệm review khi liên quan |
 |---|---|---|---|
-| **TV1 — Lê Xuân Bảo** | `lexuanbao258-collab` | Phần việc đã chuyển cho TV2 từ 01/11/2026, xem `docs/OWNERSHIP.md` | Không còn |
+| **TV1 — Lê Xuân Bảo** | `lexuanbao258-collab` | Đến 01/11/2026: contract Auth/JWT, ranh giới Gateway, hạ tầng CSDL Auth/User, persistence Auth. Từ 01/11 bàn giao ownership kỹ thuật và quyền review cho TV2 theo PR #141, xem `docs/OWNERSHIP.md` | Review hỗ trợ PR của TV2 khi được nhờ, không phải reviewer bắt buộc |
 | **TV2 — Nguyễn Văn Duy** | `duyxl56785` | Seller, Store, Category, Product catalog/ảnh/kiểm duyệt; Auth, User, Gateway, Docker, cấu hình, UI/layout/router/API client dùng chung | Catalog, trạng thái sản phẩm, seller status, API product; mọi thay đổi hạ tầng, auth, CI (nếu bổ sung), frontend shared |
 | **TV3 — Trần Văn Chính** | `tranvanchinhbg2006-alt` | Cart, Checkout, tạo đơn tổng/đơn con, idempotency | API checkout, order creation, cart claim, giá/snapshot đơn |
 | **TV4 — Phạm Thế Cường** | `phamthecuong2022006-alt` | Inventory, SellerOrder fulfillment, COD, Notification, outbox/retry liên quan | Tồn kho, chuyển trạng thái đơn, hoàn kho, COD, event status |
