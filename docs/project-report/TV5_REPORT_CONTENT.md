@@ -1,5 +1,31 @@
 # Phần báo cáo TV5 về Review Finance và kiểm thử Soopi
 
+## Checkpoint GitHub mới nhất — 02/12/2026
+
+**Nguồn kiểm tra:** `origin/main` tại `90eb7d906a07725a2f0abfdf59aa2e9e0c3721fb` (merge PR #227). Frozen SHA dùng cho Final UAT vẫn là `eaf3bf270255b80db4525f836bfae7e495dc8651`; không đồng nhất hai mốc. Sau freeze, `main` đã nhận các PR #224, #225, #228, #229, #230, #231, #232, #233 và #234; PR #227 cập nhật tài liệu TV5. Những thay đổi sau freeze không được bao phủ tự động bởi Final UAT trên `eaf3bf2`, và checkpoint này không tuyên bố đã có lượt Final UAT mới trên `main` hiện tại.
+
+### Trạng thái Issue tại thời điểm kiểm tra
+
+| Issue | Trạng thái GitHub | Checklist hiện tại | Kết luận TV5 |
+|---|---|---:|---|
+| [#5 — Review, Finance, QA](https://github.com/duyxl56785/Project_HK5/issues/5) | OPEN / PARTIAL | 141/219 | F15/F16 production chưa đủ bằng chứng về buyer/order eligibility, Admin moderation/public aggregate, COD authority, atomic settlement, Store-scoped Finance và bốn nhóm doanh thu. Không tick thêm mục ghép. |
+| [#12 — QA/Contract integration](https://github.com/duyxl56785/Project_HK5/issues/12) | OPEN | 48/75 | Còn 27 mục; API/DB/Store isolation, owner/consumer contracts và live integration cần receipt/approval đúng phạm vi. |
+| [#18 — E2E/UAT release](https://github.com/duyxl56785/Project_HK5/issues/18) | OPEN | 1/4 | Final UAT trên frozen SHA: 34 PASS, 1 PARTIAL (PROMO-02), 2 BLOCKED (UAT-16/17), 0 FAIL; chưa phải Final QA sign-off. |
+| [#157 — Return/Finance follow-up](https://github.com/duyxl56785/Project_HK5/issues/157) | OPEN | 5/6 | Mục còn lại phụ thuộc rà soát/đóng #5 và #12; chưa đủ điều kiện đóng hai Issue này. |
+| [#162 — Báo cáo và bản nộp](https://github.com/duyxl56785/Project_HK5/issues/162) | OPEN | 5/9 | Còn đối chiếu file Word chính thức, hoàn thiện report/deck cuối và đóng #18 khi đủ điều kiện. |
+
+Số checklist là số checkbox trong nội dung Issue tại thời điểm kiểm tra, không phải số test PASS. Final UAT result và evidence intake vẫn gắn frozen SHA `eaf3bf2`: TV2 báo 34 PASS / 1 PARTIAL / 2 BLOCKED / 0 FAIL; TV5 đã kiểm 37/37 case manifests và 98/98 checksum tại PR #221. PROMO-02 Flash Sale trong khung giờ vẫn NOT_RUN; UAT-16/17 UNKNOWN vẫn BLOCKED; RET-05 exactly-once restock chưa có acceptance. Máy vật lý thứ hai chưa có receipt.
+
+### Báo cáo, ảnh và review còn chờ
+
+- TV2 cho biết đã chèn ảnh 6.1–6.8 vào `Bao_cao_Smart_ECommerce_ban_nop.docx` và giữ ngoài repository. TV5 chưa nhận được byte DOCX/ảnh gốc để kiểm tra trực tiếp nội dung, caption, thứ tự hình, actor/viewport và SHA256; trạng thái của TV5 là **NOT VERIFIED**, không phải PASS.
+- `reports/submission/Bao_cao_Soopi_TV5_DRAFT_2026-11-14.docx` và `reports/submission/Soopi_TV5_notes_DRAFT_2026-11-14.pptx` vẫn là DRAFT. Không đổi tên hoặc mô tả chúng thành bản nộp chính thức. Speaker notes cần được kiểm tra trực tiếp trong PowerPoint trước khi nộp.
+- Ảnh bổ sung B.1–B.5 trong phiếu `TV5_APPENDIX_B_CAPTURE_SHEET.md` vẫn NOT_RUN. Đây là bộ ảnh phụ lục riêng, không được đánh đồng với Hình 6.1–6.8 mà TV2 nói đã chèn vào DOCX ngoài repo.
+- PR [#235](https://github.com/duyxl56785/Project_HK5/pull/235) về README vẫn OPEN. TV5 đã ghi `CHANGES_REQUESTED` tại head `cd126ab`: góp ý lệnh Windows đã được sửa, nhưng mô tả phí còn phải phân biệt cửa hàng thường 5% và House Store 0%. README thuộc luồng của TV2; TV5 không sửa branch owner.
+- Finance production vẫn `NOT_APPROVED`; không bật `HK5_FINANCE_POLICY_APPROVED` hoặc `HK5_VOUCHER_C2_ENABLED` từ tài liệu này. Các runtime gate chỉ thay đổi theo quyết định của owner trong môi trường demo được phép.
+
+**Kết luận tại 02/12:** phần đối chiếu trạng thái và chuẩn bị nội dung TV5 có thể tiếp tục ở mức tài liệu; không có căn cứ để tự ký Final QA, đóng #5/#12/#18/#157/#162, hoặc thay thế DOCX/ảnh gốc đang do TV2 giữ. Các mục còn thiếu phải chờ owner cung cấp file/receipt và các gate runtime tương ứng.
+
 ## Checkpoint GitHub mới nhất — 21/11/2026
 
 PR #220 đã merge sau PR #218; TV2 xác nhận Frozen SHA `eaf3bf270255b80db4525f836bfae7e495dc8651`, thay thế freeze cũ `950279e`, lúc 20:44 ngày 20/11/2026 (+07). Post-merge CI [run `44746995567`](https://github.com/duyxl56785/Project_HK5/actions/runs/44746995567): Frontend, E2E C2 OFF và E2E C2 ON đều SUCCESS trên đúng Frozen SHA. PR #220 chỉ đổi frontend helper text và DOM test, không đổi backend/docker/workflow/runtime flags. Backend readiness [run `44493061575`](https://github.com/duyxl56785/Project_HK5/actions/runs/44493061575) gắn `cee7c87`; TV2 xác nhận áp dụng cho Frozen SHA vì `backend/` không đổi từ đó đến `eaf3bf2`.
