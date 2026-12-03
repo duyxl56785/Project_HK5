@@ -133,7 +133,7 @@ Push-Location frontend; npm run e2e; Pop-Location
 
 | Thành viên | GitHub | Phụ trách |
 | --- | --- | --- |
-| TV1 Lê Xuân Bảo | `lexuanbao258-collab` | Thiết kế Auth, Gateway và ranh giới bảo mật ban đầu; kiểm tra bảo mật Auth/Gateway và chạy thử từ clone sạch ngày 22/11 |
+| TV1 Lê Xuân Bảo | `lexuanbao258-collab` | Thiết kế Auth, Gateway và ranh giới bảo mật ban đầu; từ 01/11 review các phần TV2 làm; kiểm tra bảo mật Auth/Gateway và chạy thử từ clone sạch ngày 22/11 |
 | TV2 Nguyễn Văn Duy | `duyxl56785` | Người bán, cửa hàng, sản phẩm, danh mục, duyệt sản phẩm; hạ tầng Docker, Gateway, Eureka, Config; khung giao diện; nhận phần Auth/User từ 01/11; tích hợp |
 | TV3 Trần Văn Chính | `tranvanchinhbg2006-alt` | Giỏ hàng, đặt hàng, trả hàng phía khách; mã giảm giá và khuyến mãi |
 | TV4 Phạm Thế Cường | `phamthecuong2022006-alt` | Kho, xử lý đơn, COD, thông báo |
